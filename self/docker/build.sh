@@ -4,17 +4,17 @@
 # 容器会被复用：如果已存在则直接使用，不存在才创建新的
 #
 # 用法:
-#   ./docker/build.sh              # 构建镜像 + 编译 OTP
-#   ./docker/build.sh shell        # 构建镜像 + 进入容器 shell（手动编译）
-#   ./docker/build.sh image        # 仅构建镜像
-#   ./docker/build.sh compile      # 仅编译（复用已有容器）
-#   ./docker/build.sh stop         # 停止并删除容器
+#   ./self/docker/build.sh              # 构建镜像 + 编译 OTP
+#   ./self/docker/build.sh shell        # 构建镜像 + 进入容器 shell（手动编译）
+#   ./self/docker/build.sh image        # 仅构建镜像
+#   ./self/docker/build.sh compile      # 仅编译（复用已有容器）
+#   ./self/docker/build.sh stop         # 停止并删除容器
 #
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-OTP_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+OTP_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
 IMAGE_NAME="otp-build"
 CONTAINER_NAME="otp-build-container"
